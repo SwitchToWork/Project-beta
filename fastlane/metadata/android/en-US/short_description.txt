@@ -1,1 +1,1 @@
-Privacy-respecting YouTube and Music client with local recommendations.
+A YouTube Music client for Android, in the Pebble design language.

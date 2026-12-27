@@ -6,8 +6,8 @@
 set -eu
 : "${ANDROID_SERIAL:?Set ANDROID_SERIAL to the emulator to run on}"
 export ANDROID_SERIAL
-PKG=${PKG:-com.pebblify.youtube.debug}
-RECEIVER=com.pebblify.youtube.data.profile.ProfileProbeReceiver
+PKG=${PKG:-com.pebblify.music.debug}
+RECEIVER=com.pebblify.music.data.profile.ProfileProbeReceiver
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 FAILURES=0
@@ -107,7 +107,7 @@ check_written() {
 
 echo "Clearing $PKG on $ANDROID_SERIAL"
 adb shell pm clear "$PKG" >/dev/null
-adb shell am start -n "$PKG/com.pebblify.youtube.MainActivity" >/dev/null
+adb shell am start -n "$PKG/com.pebblify.music.MainActivity" >/dev/null
 sleep 8
 
 A=$(create LeakA)

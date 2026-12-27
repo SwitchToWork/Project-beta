@@ -29,26 +29,26 @@
 }
 
 ## Keep data models and serialization structures
--keep class com.pebblify.youtube.data.model.** { *; }
--keep class com.pebblify.youtube.data.local.** { *; }
--keep class com.pebblify.youtube.data.lyrics.** { *; }
+-keep class com.pebblify.music.data.model.** { *; }
+-keep class com.pebblify.music.data.local.** { *; }
+-keep class com.pebblify.music.data.lyrics.** { *; }
 
 ## Gson-persisted models that live OUTSIDE the packages above (issue #996): without an
 ## explicit keep, R8 may strip the generic Signature of MusicTrack.artists, and cached
 ## history/queues then deserialize artist entries as LinkedTreeMaps that crash the music
 ## feed with a ClassCastException on first access. Any new Gson-persisted model must be
 ## added here (or live in a kept package), whatever package it renders from.
--keep class com.pebblify.youtube.data.music.model.MusicTrack { *; }
--keep class com.pebblify.youtube.data.music.model.MusicArtist { *; }
--keep class com.pebblify.youtube.data.music.model.MusicItemType { *; }
--keep class com.pebblify.youtube.data.music.Playlist { *; }
--keep class com.pebblify.youtube.data.music.DownloadedTrack { *; }
+-keep class com.pebblify.music.data.music.model.MusicTrack { *; }
+-keep class com.pebblify.music.data.music.model.MusicArtist { *; }
+-keep class com.pebblify.music.data.music.model.MusicItemType { *; }
+-keep class com.pebblify.music.data.music.Playlist { *; }
+-keep class com.pebblify.music.data.music.DownloadedTrack { *; }
 
 ## Shazam recognition models + kotlinx serializers
--keepclasseswithmembers class com.pebblify.youtube.data.recognition.shazam.** {
+-keepclasseswithmembers class com.pebblify.music.data.recognition.shazam.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keepclassmembers class com.pebblify.youtube.data.recognition.shazam.** {
+-keepclassmembers class com.pebblify.music.data.recognition.shazam.** {
     *** Companion;
 }
 
@@ -69,16 +69,16 @@
 ## DedupingAnalyticsCollector proxies this interface, so it must stay a real interface (#2591)
 -keep interface androidx.media3.exoplayer.analytics.AnalyticsCollector
 
-## PebbleTube: the vendored backdrop engine.
+## PebbleMusic: the vendored backdrop engine.
 ## It builds render effects from shader source and caches them behind an object the drawing code
 ## looks up by type. R8 is free to rename or fold those classes, and the failure mode is a crash on
 ## the first frame the nav bar draws rather than a build error — which is what a minified build does
 ## that a debug build does not.
--keep class com.pebblify.youtube.ui.components.backdrop.** { *; }
--keepclassmembers class com.pebblify.youtube.ui.components.backdrop.** { *; }
--dontwarn com.pebblify.youtube.ui.components.backdrop.**
+-keep class com.pebblify.music.ui.components.backdrop.** { *; }
+-keepclassmembers class com.pebblify.music.ui.components.backdrop.** { *; }
+-dontwarn com.pebblify.music.ui.components.backdrop.**
 
 ## The icon and palette tables are read through reflection-free lookups today, but they are large
 ## static objects that R8 likes to fold; keeping them costs nothing and removes a class of failure.
--keep class com.pebblify.youtube.ui.pebble.PebblifyIcons { *; }
--keep class com.pebblify.youtube.ui.pebble.PebblePalette { *; }
+-keep class com.pebblify.music.ui.pebble.PebblifyIcons { *; }
+-keep class com.pebblify.music.ui.pebble.PebblePalette { *; }

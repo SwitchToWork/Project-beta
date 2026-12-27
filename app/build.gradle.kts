@@ -51,16 +51,16 @@ fun translatedLocaleTags(): List<String> =
         .sorted()
 
 android {
-    namespace = "com.pebblify.youtube"
+    namespace = "com.pebblify.music"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId = "com.pebblify.youtube"
+        applicationId = "com.pebblify.music"
         minSdk = 26
         targetSdk = 36
-        // PebbleTube own numbering, not the upstream client: this is its first release.
+        // PebbleMusic own numbering, not the upstream client: this is its first release.
         // Device-authorisation credentials for the TV sign-in. Left empty on purpose: they are
         // credentials, not code, so they are supplied at build time rather than committed.
         // Read from local.properties or a Gradle property, so the credentials never enter the repo.
@@ -75,8 +75,8 @@ android {
                 ?: ""
         buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_ID", "\"$oauthId\"")
         buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_SECRET", "\"$oauthSecret\"")
-        versionCode = 8
-        versionName = "1.0.7"
+        versionCode = 1
+        versionName = "1.0.0"
 
         buildConfigField("int", "NIGHTLY_RUN", "0")
         buildConfigField("String", "APP_LANGUAGE_TAGS", "\"${(listOf("en") + translatedLocaleTags()).joinToString(",")}\"")
@@ -84,7 +84,7 @@ android {
         buildConfigField("String", "LASTFM_API_KEY", "\"${secretValue("lastfmApiKey", "lastfm.apiKey", "LASTFM_API_KEY")}\"")
         buildConfigField("String", "LASTFM_API_SECRET", "\"${secretValue("lastfmApiSecret", "lastfm.apiSecret", "LASTFM_API_SECRET")}\"")
 
-        testInstrumentationRunner = "com.pebblify.youtube.HiltTestRunner"
+        testInstrumentationRunner = "com.pebblify.music.HiltTestRunner"
         vectorDrawables {
             useSupportLibrary = true
         }

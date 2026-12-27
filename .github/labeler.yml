@@ -1,30 +1,30 @@
 player:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/com/pebblify/youtube/player/**'
-          - 'app/src/main/java/com/pebblify/youtube/service/**'
+          - 'app/src/main/java/com/pebblify/music/player/**'
+          - 'app/src/main/java/com/pebblify/music/service/**'
 
 ui:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/com/pebblify/youtube/ui/**'
+          - 'app/src/main/java/com/pebblify/music/ui/**'
           - 'app/src/main/res/values/themes.xml'
 
 algorithm:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/com/pebblify/youtube/data/recommendation/**'
+          - 'app/src/main/java/com/pebblify/music/data/recommendation/**'
 
 sync:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/com/pebblify/youtube/sync/**'
+          - 'app/src/main/java/com/pebblify/music/sync/**'
 
 extraction:
   - changed-files:
       - any-glob-to-any-file:
-          - 'app/src/main/java/com/pebblify/youtube/innertube/**'
-          - 'app/src/main/java/com/pebblify/youtube/network/**'
+          - 'app/src/main/java/com/pebblify/music/innertube/**'
+          - 'app/src/main/java/com/pebblify/music/network/**'
 
 localization:
   - changed-files:

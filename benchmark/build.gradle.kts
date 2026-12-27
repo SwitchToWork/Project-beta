@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.pebblify.youtube.benchmark"
+    namespace = "com.pebblify.music.benchmark"
     compileSdk = 37
 
     compileOptions {

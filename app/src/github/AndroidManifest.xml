@@ -6,12 +6,12 @@
 
     <application>
         <activity
-            android:name="com.pebblify.youtube.discord.DiscordLoginActivity"
+            android:name="com.pebblify.music.discord.DiscordLoginActivity"
             android:exported="false"
-            android:theme="@style/Theme.PebbleTube" />
+            android:theme="@style/Theme.PebbleMusic" />
 
         <receiver
-            android:name="com.pebblify.youtube.updater.UpdateInstallReceiver"
+            android:name="com.pebblify.music.updater.UpdateInstallReceiver"
             android:exported="false" />
 
         <service

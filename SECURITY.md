@@ -54,5 +54,5 @@ above (lower case, without colons).
 
 Official distribution channels are the
 [GitHub Releases page](https://github.com/Flow-Tube/Flow/releases) and
-[IzzyOnDroid](https://apt.izzysoft.de/packages/com.pebblify.youtube). Builds
+[IzzyOnDroid](https://apt.izzysoft.de/packages/com.pebblify.music). Builds
 obtained anywhere else are unverified.
