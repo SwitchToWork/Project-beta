@@ -19,6 +19,11 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
+
+        ndk {
+            // TDLib ships a native library per ABI; phones are arm64 and armeabi-v7a.
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
     }
 
     buildFeatures {
