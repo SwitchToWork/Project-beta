@@ -1,6 +1,7 @@
 package com.pebblify.tg.tg
 
 import android.content.Context
+import com.pebblify.tg.dl.DownloadManager
 import io.github.tdlibandroid.ktx.TdClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -147,7 +148,7 @@ object Td {
         // LoadChats says "not found" once every chat is already in the database; that is fine.
         runCatching { td.send(TdApi.LoadChats(TdApi.ChatListMain(), limit)) }
         val chats = td.send(TdApi.GetChats(TdApi.ChatListMain(), limit))
-        return chats.chatIds.mapNotNull { id ->
+        return chats.chatIds.toList().mapNotNull { id ->
             runCatching { td.send(TdApi.GetChat(id)) }.getOrNull()?.toItem()
         }
     }
