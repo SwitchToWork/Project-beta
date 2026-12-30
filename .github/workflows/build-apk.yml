@@ -1,0 +1,58 @@
+name: Build APK
+
+# Builds one installable APK on every push to main and on demand.
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    name: Assemble release APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Assemble
+        run: ./gradlew :app:assembleRelease --stacktrace --console=plain
+
+      - name: Collect the APK
+        if: success()
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/PebbleTG.apk
+          ls -la dist
+          sha256sum dist/PebbleTG.apk
+
+      - name: Upload APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PebbleTG-apk
+          path: dist/PebbleTG.apk
+          if-no-files-found: error
+          retention-days: 30

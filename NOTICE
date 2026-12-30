@@ -1,0 +1,16 @@
+PebbleTG
+Copyright (C) 2026 MockUpToAlive
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+TDLib (https://github.com/tdlib/td) is Copyright (C) Telegram Systems LLP and licensed under the
+Boost Software License 1.0. The Android artifacts io.github.tdlib-android:core and :ktx package it
+prebuilt; :ktx is Apache-2.0.
+
+The Pebble design language (the sage palette, type scale and shape radii in
+app/src/main/java/com/pebblify/tg/ui/theme/) comes from PebbleTube and Auris
+(https://github.com/SwitchToWork/Auris), Copyright (C) 2026 Convx Project, licensed under GPL-3.0.
+
+The icon set is Material Symbols from Google LLC, Apache License 2.0.

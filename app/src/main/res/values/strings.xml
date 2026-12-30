@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PebbleTG</string>
+    <string name="tab_chats">Chats</string>
+    <string name="tab_downloads">Downloads</string>
+    <string name="tab_you">You</string>
+
+    <string name="connect_title">Connect to Telegram</string>
+    <string name="connect_body">PebbleTG signs in to your own Telegram account. Paste the API ID and API hash from my.telegram.org — they are kept on this phone only.</string>
+    <string name="api_id">API ID</string>
+    <string name="api_hash">API hash</string>
+    <string name="get_api_credentials">Get them at my.telegram.org</string>
+    <string name="continue_label">Continue</string>
+
+    <string name="phone_title">Your phone number</string>
+    <string name="phone_hint">+91 98765 43210</string>
+    <string name="phone_send">Send code</string>
+    <string name="code_title">Enter the code</string>
+    <string name="code_hint">12345</string>
+    <string name="code_verify">Verify</string>
+    <string name="password_title">Two-step password</string>
+    <string name="password_hint">Your password</string>
+    <string name="password_submit">Unlock</string>
+    <string name="starting">Connecting to Telegram…</string>
+    <string name="login_retry">Try again</string>
+
+    <string name="chats">Chats</string>
+    <string name="chats_empty">No chats yet</string>
+    <string name="files">Files</string>
+    <string name="files_empty">No documents in this chat</string>
+    <string name="download">Download</string>
+    <string name="download_all">Download all</string>
+    <string name="cancel">Cancel</string>
+    <string name="open">Open</string>
+    <string name="downloads">Downloads</string>
+    <string name="downloads_empty">Nothing downloaded yet</string>
+    <string name="downloading">Downloading</string>
+    <string name="queued">Queued</string>
+    <string name="saving">Saving</string>
+    <string name="done">Done</string>
+    <string name="failed">Failed</string>
+    <string name="downloaded_to">Saved to Download/PebbleTG</string>
+
+    <string name="you_signed_in">Signed in</string>
+    <string name="account">Account</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="about">About</string>
+    <string name="sign_out">Log out</string>
+    <string name="back">Back</string>
+    <string name="loading">Loading</string>
+    <string name="retry">Retry</string>
+    <string name="download_channel">Downloads</string>
+    <string name="download_notification">Downloading files</string>
+    <string name="download_notification_done">Downloads finished</string>
+    <string name="nothing_playing">Nothing</string>
+</resources>

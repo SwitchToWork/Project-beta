@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- the pebble -->
+    <path
+        android:fillColor="#4C6B2F"
+        android:pathData="M54,30 C69.5,29.1 81.5,40 81.5,53.5 C81.5,67.2 69,77 54,77 C39,77 27,67.2 27,53.7 C27,40.3 39.2,31 54,30 Z" />
+    <!-- the note -->
+    <path
+        android:fillColor="#EFF2E8"
+        android:pathData="M49,45.5 L64,53.5 L49,61.5 Z" />
+</vector>
